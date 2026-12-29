@@ -15,14 +15,12 @@
       h.disableForCurrentPage();
     }
   }
-  window.toggleTrackingProtection = toggle;
 
-  if (!document.getElementById("key_toggle_tracking_protection")) {
-    UC_API.Hotkeys.define({
-      id: "key_toggle_tracking_protection",
-      modifiers: "accel shift",  // space-separated: the loader splits on spaces, not commas
-      key: "X",
-      command: (win) => win.toggleTrackingProtection?.(),
-    }).autoAttach({ suppressOriginal: true });
-  }
+  // attachToWindow waits until the window is ready
+  UC_API.Hotkeys.define({
+    id: "key_toggle_tracking_protection",
+    modifiers: "accel shift",  // space-separated: the loader splits on spaces, not commas
+    key: "X",
+    command: toggle,
+  }).attachToWindow(window, { suppressOriginal: true });
 })();

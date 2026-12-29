@@ -17,13 +17,12 @@
     console.error("newtab.uc.js: could not set new tab URL", e);
   }
 
-  // When a new tab opens, close the URL bar dropdown and focus the page
-  gBrowser.tabContainer.addEventListener("TabOpen", (e) => {
-    const tab = e.target;
-    setTimeout(() => {
-      if (gBrowser.selectedTab !== tab) return;
-      gURLBar.view.close();
-      gBrowser.selectedBrowser.focus();
-    }, 300);
-  });
+  // Firefox treats the new tab URL as a blank page: it focuses the URL bar, hides the
+  // URL and forgets the tab when closed. DuckDuckGo HTML results keep the same URL,
+  // so treat it as a normal page. Focus then goes to the page by itself.
+  for (const name of ["isBlankPageURL", "isInitialPage"]) {
+    const orig = window[name];
+    // Called with a string or an nsIURI
+    window[name] = (url) => !(url?.spec ?? url ?? "").startsWith(NEWTAB) && orig(url);
+  }
 })();

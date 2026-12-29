@@ -33,6 +33,20 @@
     --urlbarView-action-color: var(--sk-muted) !important;
     --arrowpanel-background: var(--sk-bg) !important;
     --arrowpanel-color: var(--sk-fg) !important;
+    /* The same colors under the names ESR 153 uses */
+    --toolbar-background-color: var(--sk-bg) !important;
+    --toolbar-text-color: var(--sk-fg) !important;
+    --toolbar-field-text-color: var(--sk-fg) !important;
+    --toolbar-field-background-color-focus: var(--sk-bg) !important;
+    --toolbar-field-text-color-focus: var(--sk-fg) !important;
+    --toolbar-field-border-color-focus: transparent !important;
+    --urlbar-box-background-color: var(--sk-bg) !important;
+    --urlbarview-background-color-selected: var(--sk-selected) !important;
+    --urlbarview-text-color-selected: var(--sk-fg) !important;
+    --urlbarview-background-color-hover: var(--sk-selected) !important;
+    --urlbarview-text-color-action: var(--sk-muted) !important;
+    --panel-background-color: var(--sk-bg) !important;
+    --panel-text-color: var(--sk-fg) !important;
   }
 
   /* ===== Hide tabs, sidebar, bookmarks bar ===== */
@@ -49,37 +63,52 @@
     top: 32px;
     left: 10vw;
     width: 80vw;
-    z-index: 10;
+    z-index: 10 !important;  /* Firefox sets 0, which puts the box under the page */
     opacity: 0;
     pointer-events: none;
     background: transparent !important;
     border: none !important;
   }
-  #navigator-toolbox:focus-within,
-  /* Notification bars (add-on installed, tab crashed, restart to update) live in
-     the toolbox; show it while one is open so they can be read and clicked */
-  #navigator-toolbox:has(#notifications-toolbar notification-message),
-  #navigator-toolbox:has(#tab-notification-deck notification-message) {
+  #navigator-toolbox:focus-within {
     opacity: 1;
     pointer-events: auto;
   }
+  /* Notification bars (add-on installed, tab crashed, restart to update) live in
+     the toolbox; show it while one is open so they can be read and clicked */
+  #navigator-toolbox:has(#notifications-toolbar notification-message) {
+    opacity: 1;
+  }
+  #notifications-toolbar {
+    pointer-events: auto;
+  }
+  /* The URL bar draws its own box; one here would show as a second frame around it */
   #nav-bar {
-    background: var(--sk-bg) !important;
-    border: 1px solid var(--sk-border) !important;
-    border-radius: 12px !important;
+    background: transparent !important;
+    border: none !important;
     padding: 8px !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+    box-shadow: none !important;
   }
 
   /* ===== Only the URL bar, nothing around it ===== */
-  #nav-bar-customization-target > :not(#urlbar-container),
+  #nav-bar-customization-target > :not(#urlbar-container, #unified-extensions-button, .unified-extensions-item),
   #PanelUI-button,
-  #unified-extensions-button,
   #page-action-buttons,
   #identity-box,
   #tracking-protection-icon-container,
   .search-one-offs {
     display: none !important;
+  }
+  /* Extension popups need their button as an anchor, and display: none stops them from
+     opening at all. Keep the buttons laid out, but 1px wide and invisible. */
+  #unified-extensions-button,
+  #nav-bar-customization-target > .unified-extensions-item {
+    width: 1px !important;
+    min-width: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   #urlbar-container {
     flex: 1 !important;
@@ -108,8 +137,6 @@
     color: var(--sk-fg) !important;
     border-radius: 6px !important;
   }
-
-
 
   /* Quick action pills */
   .urlbarView-quickaction-button,

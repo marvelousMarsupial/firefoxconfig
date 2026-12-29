@@ -4,7 +4,10 @@
 // @ignorecache
 // ==/UserScript==
 
-(function () {
+(async function () {
+  // Wait for the window, so the translated key letters are filled in
+  await UC_API.Windows.waitWindowLoading(window);
+
   // Each entry: the key, and its modifiers ("accel" means Ctrl on Linux)
   const REMOVE = [
     { key: "Q", mods: "accel" },        // quit
