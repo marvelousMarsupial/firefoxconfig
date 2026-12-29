@@ -4,7 +4,7 @@
       "*": {
         "installation_mode": "allowed",
         "install_sources": [
-          "https://addons.mozilla.org/"
+          "https://addons.mozilla.org/*"
         ]
       },
       "uBlock0@raymondhill.net": {

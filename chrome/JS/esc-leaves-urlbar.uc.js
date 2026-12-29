@@ -4,7 +4,9 @@
 // @ignorecache
 // ==/UserScript==
 
-(function () {
+(async function () {
+  // gURLBar cannot be built before the window is ready; touching it early breaks the window
+  await UC_API.Windows.waitWindowLoading(window);
   const urlbar = window.gURLBar;
   if (!urlbar) return;
 

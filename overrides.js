@@ -10,7 +10,8 @@ user_pref("browser.download.alwaysOpenPanel", false);
 user_pref("browser.quitShortcut.disabled", true);
 // userChrome.css comes from the install dir; a leftover profile copy must not load too
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", false);
-user_pref("sidebar.revamp", true);
+// The sidebar is hidden, keep the plain one. Set, not deleted: Firefox remembers the old value
+user_pref("sidebar.revamp", false);
 user_pref("browser.ctrlTab.sortByRecentlyUsed", true);
 // Flip to true only when using the Browser Toolbox
 user_pref("devtools.chrome.enabled", false);
@@ -49,9 +50,14 @@ user_pref("ui.systemUsesDarkTheme", 1);
 user_pref("layout.css.prefers-color-scheme.content-override", 0);
 
 // ===== Betterfox tradeoffs: uncomment to undo =====
+// OCSP asks the certificate authority about each site you visit. CRLite, on by default,
+// checks revocation locally instead, so OCSP stays off
+// user_pref("security.OCSP.enabled", 1);
+// Do not send details of downloaded files to Google. The local Safe Browsing lists still work
+// user_pref("browser.safebrowsing.downloads.remote.enabled", true);
+// Certificate errors open with the technical details shown. The warning itself is the same
+// user_pref("browser.xul.error_pages.expert_bad_cert", false);
 // Keep cache on disk, faster after restarts, less private
 // user_pref("browser.cache.disk.enable", true);
 // Standard tracking protection instead of strict, fewer broken sites
 // user_pref("browser.contentblocking.category", "standard");
-
-

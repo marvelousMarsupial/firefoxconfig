@@ -4,8 +4,10 @@
 // @ignorecache
 // ==/UserScript==
 
-(function () {
+(async function () {
   if (PrivateBrowsingUtils.isWindowPrivate(window)) return;
+  // gBrowser does not exist yet when scripts load; touching it early breaks the window
+  await UC_API.Windows.waitWindowLoading(window);
 
   const NEWTAB = "https://html.duckduckgo.com/html/";
   const HTML = "http://www.w3.org/1999/xhtml";
@@ -171,15 +173,13 @@
     box.focus();
   }
 
-  window.containerPicker = showPicker;
-
   // ---- Ctrl+N opens the picker instead of a plain window ----
-  if (!document.getElementById("key_container_picker")) {
-    UC_API.Hotkeys.define({
-      id: "key_container_picker",
-      modifiers: "accel",
-      key: "N",
-      command: (win) => win.containerPicker?.(),
-    }).autoAttach({ suppressOriginal: true });
-  }
+  // Attached to this window only; private windows keep Firefox's own Ctrl+N
+  UC_API.Hotkeys.define({
+    id: "key_container_picker",
+    modifiers: "accel",
+    key: "N",
+    reserved: true,  // web pages cannot swallow it, same as the original key
+    command: showPicker,
+  }).attachToWindow(window, { suppressOriginal: true });
 })();

@@ -1,4 +1,3 @@
-// jj to escape insert mode, omnibar, and the vim editor
 // Keep only these default keys. Press ? to see them.
 api.unmapAllExcept([
   // Surfingkeys itself
@@ -29,12 +28,13 @@ api.unmapAllExcept([
   // Misc
   ';pm', ';db', ';dh', ';ph', ';yh',
 
-      // Insert mode (typing in text boxes)
+  // Insert mode (typing in text boxes)
   '<Ctrl-a>', '<Ctrl-e>', '<Ctrl-u>',
   '<Alt-b>', '<Alt-f>', '<Alt-w>', '<Alt-d>',
-  '<Ctrl-i>'
-
+  '<Ctrl-i>',
 ]);
+
+// jj to escape insert mode, omnibar, and the vim editor
 api.imap('jj', '<Esc>');
 api.cmap('jj', '<Esc>');
 api.aceVimMap('jj', '<Esc>');

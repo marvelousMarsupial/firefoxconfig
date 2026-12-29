@@ -43,4 +43,13 @@ Manual tasks after the first start:
 3. Read Aloud: pick the Piper voice and let it download. Alt+O plays and stops,
    Alt+P pauses; Ctrl+O stays Firefox's open-file key
 4. KeePassXC: turn on browser integration in the app and connect the extension
+   from its popup (Alt+Shift+X)
 5. Unhook and SponsorBlock: set your toggles
+
+Keys this config adds:
+
+| key | does |
+|---|---|
+| Ctrl+N | container picker |
+| Ctrl+Shift+X | tracking protection on or off for the site |
+| Alt+Shift+X | extensions panel; arrow keys and Enter open a popup |
