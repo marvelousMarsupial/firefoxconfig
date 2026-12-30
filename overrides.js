@@ -17,6 +17,15 @@ user_pref("browser.ctrlTab.sortByRecentlyUsed", true);
 user_pref("devtools.chrome.enabled", false);
 user_pref("devtools.debugger.remote-enabled", false);
 
+// Find in page: palette colors, not magenta. Current match, then all the others
+user_pref("ui.textSelectAttentionBackground", "#c8a57a");
+user_pref("ui.textSelectAttentionForeground", "#2a2725");
+user_pref("ui.textHighlightBackground", "#6b5a45");
+user_pref("ui.textHighlightForeground", "#e6dfd8");
+// The URL bar is hidden, so do say when a page goes fullscreen: it could draw a fake one.
+// Betterfox sets 0, which turns the message off
+user_pref("full-screen-api.warning.timeout", 3000);
+
 // ===== Containers, needed by container-windows.uc.js =====
 user_pref("privacy.userContext.enabled", true);
 user_pref("privacy.userContext.ui.enabled", true);

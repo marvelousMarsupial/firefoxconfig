@@ -8,6 +8,7 @@
     --sk-fg: #e6dfd8;
     --sk-muted: #a69a8e;
     --sk-selected: #45403b;
+    --bar-width: min(max(27vw, 420px), 90vw);
   }
 
   /* ===== Force Firefox's own color variables to our palette ===== */
@@ -61,8 +62,8 @@
   #navigator-toolbox {
     position: fixed !important;
     top: 32px;
-    left: 10vw;
-    width: 80vw;
+    left: calc((100vw - var(--bar-width)) / 2);
+    width: var(--bar-width);
     z-index: 10 !important;  /* Firefox sets 0, which puts the box under the page */
     opacity: 0;
     pointer-events: none;
@@ -80,6 +81,13 @@
   }
   #notifications-toolbar {
     pointer-events: auto;
+    /* Wider than the bar, so messages and buttons fit; still centered */
+    width: 80vw;
+    margin-inline: calc((var(--bar-width) - 80vw) / 2);
+  }
+  #notifications-toolbar notification-message {
+    --info-bar-background-color: var(--sk-bg) !important;
+    --info-bar-text-color: var(--sk-fg) !important;
   }
   /* The URL bar draws its own box; one here would show as a second frame around it */
   #nav-bar {
@@ -138,25 +146,45 @@
     border-radius: 6px !important;
   }
 
-  /* Quick action pills */
-  .urlbarView-quickaction-button,
-  .urlbarView-action-btn {
-    background: var(--sk-bg-alt) !important;
-    color: var(--sk-fg) !important;
-    border: 1px solid var(--sk-border) !important;
-    font-family: "JetBrains Mono", monospace !important;
+  /* Quick actions (typing "set" offers Manage settings): rows like the others,
+     not small buttons after a hint */
+  .urlbarView-press-tab-label {
+    display: none !important;
   }
-  .urlbarView-quickaction-button[selected],
-  .urlbarView-quickaction-button:hover,
+  .urlbarView-row-inner:has(.urlbarView-action-btn),
+  .urlbarView-actions-container {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .urlbarView-action-btn {
+    display: flex !important;
+    background: transparent !important;
+    color: var(--sk-fg) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    font: 10pt "JetBrains Mono", monospace !important;
+  }
   .urlbarView-action-btn[selected],
   .urlbarView-action-btn:hover {
     background: var(--sk-selected) !important;
-    color: var(--sk-fg) !important;
+    outline: none !important;
   }
-  .urlbarView-quickaction-button img,
   .urlbarView-action-btn img {
     fill: var(--sk-fg) !important;
     -moz-context-properties: fill;
+    margin-inline-end: 12px !important;
+  }
+
+  /* Same frame with and without the dropdown. 140 has the id, 153 the class */
+  #urlbar-background,
+  .urlbar-background {
+    border: 1px solid var(--sk-border) !important;
+    border-radius: 12px !important;
   }
 
   /* ESR: the URL bar draws on its own layer, so hide it directly when idle */
@@ -164,5 +192,61 @@
   .urlbar:not([focused]):not([open]) {
     opacity: 0 !important;
     pointer-events: none !important;
+  }
+
+  /* ===== Status cues, filled in by status-cues.uc.js ===== */
+  #cue-line {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 9;
+    pointer-events: none;
+    background: var(--identity-tab-color, transparent);
+  }
+  #cue-line.private {
+    background: #9059ff;
+  }
+  :root[inDOMFullscreen] #cue-line {
+    display: none;
+  }
+  #cue-notes {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 8px;
+  }
+  #cue-notes > div {
+    max-width: 60vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: var(--sk-bg);
+    color: var(--sk-fg);
+    border: 1px solid var(--sk-border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font: 10pt "JetBrains Mono", monospace;
+  }
+  #cue-notes > div:empty {
+    display: none;
+  }
+  #cue-sharing::before {
+    content: "\25CF  ";
+    color: #ff6b5e;
+  }
+}
+
+/* Firefox's own pages. The private start page keeps its purple */
+@-moz-document regexp("about:(?!privatebrowsing|reader|blank).*") {
+  :root {
+    --background-color-canvas: #2a2725 !important;
+    --background-color-box: #353130 !important;
+    --in-content-page-background: #2a2725 !important;
+    --in-content-box-background: #353130 !important;
   }
 }

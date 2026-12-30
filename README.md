@@ -46,6 +46,13 @@ Manual tasks after the first start:
    from its popup (Alt+Shift+X)
 5. Unhook and SponsorBlock: set your toggles
 
+The hidden UI still tells you a few things: a line at the top in the container's
+color (purple for private windows), the container name in the window title, a note
+while a tab uses the camera or microphone, and a note when a download ends.
+
+Typing `settings`, `addons`, `downloads` or `config` in the URL bar and pressing
+Enter opens that page. The words are bookmark keywords saved in your profile.
+
 Keys this config adds:
 
 | key | does |
