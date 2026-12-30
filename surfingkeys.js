@@ -89,7 +89,12 @@ settings.theme = `
     border: none;
     border-radius: 4px;
 }
+/* Same width as the Firefox URL bar, see --bar-width in userChrome.css */
 #sk_omnibar {
+    --bar-width: min(max(27vw, 420px), 90vw);
+    box-sizing: border-box;
+    width: var(--bar-width);
+    left: calc((100vw - var(--bar-width)) / 2);
     background: #2a2725;
     border: 1px solid #4b4541;
     border-radius: 12px;
@@ -97,6 +102,15 @@ settings.theme = `
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 #sk_omnibarSearchArea { border-bottom: 1px solid #4b4541; }
+#sk_omnibarSearchArea .prompt, #sk_omnibarSearchArea .resultPage,
+#sk_omnibarSearchArea>input { font-size: 10pt; }
+/* One line each, cut off when too long. The selected row still shows its whole address */
+#sk_omnibarSearchResult .text-container { min-width: 0; overflow-wrap: anywhere; }
+#sk_omnibarSearchResult .title, #sk_omnibarSearchResult .url {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 #sk_status, #sk_find, #sk_keystroke {
     font-size: 10pt;
     background: #2a2725;
