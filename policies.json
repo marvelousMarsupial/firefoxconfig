@@ -59,6 +59,10 @@
       "datareporting.policy.firstRunURL": {
         "Value": "",
         "Status": "default"
+      },
+      "browser.newtabpage.activity-stream.default.sites": {
+        "Value": "",
+        "Status": "locked"
       }
     },
     "3rdparty": {
